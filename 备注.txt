@@ -1,0 +1,5 @@
+CUDA_VISIBLE_DEVICES=5 nohup python train.py &
+
+nohup python train.py > data_src_cls_only_crop.out &
+
+nohup python train.py > A_1000.out &

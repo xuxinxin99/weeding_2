@@ -1,0 +1,67 @@
+从PC到服务器传输文件：
+
+    1.在PC上打开终端。
+
+    2.使用 scp 命令将文件传输到服务器。命令格式如下：
+        scp /path/to/local/file username@server_ip:/path/to/remote/directory
+        scp /home/user/file.txt username@192.168.1.100:/home/username/destination/
+    这条命令会将PC上 /home/user/file.txt 复制到服务器上 username 用户的 /home/username/destination/ 目录中。
+
+从服务器到PC传输文件：
+
+    1.在PC上打开终端。
+
+    2.使用 scp 命令从服务器下载文件到本地PC。命令格式如下：
+        scp username@server_ip:/path/to/remote/file /path/to/local/directory
+        scp username@192.168.1.100:/home/username/file.txt /home/user/destination/
+    这条命令会将服务器上 /home/username/file.txt 文件复制到PC上 /home/user/destination/ 目录中。
+
+如果服务器使用的SSH端口不是默认的22，需要使用 -P 选项指定端口号，例如：
+scp -P 2222 /path/to/local/file username@server_ip:/path/to/remote/directory
+
+
+
+
+
+在WinSCP中定期同步文件可以通过结合WinSCP的命令行功能和Windows任务计划程序来实现。以下是详细步骤：
+
+    1.创建同步脚本
+        使用文本编辑器（如记事本）创建一个批处理文件（例如 sync_files.bat），并将WinSCP的命令行同步指令写入文件。
+
+        @echo off
+        "C:\Program Files (x86)\WinSCP\WinSCP.com" /script="C:\path\to\sync_script.txt"
+
+    2.创建WinSCP脚本文件
+        使用文本编辑器创建一个WinSCP脚本文件（例如 sync_script.txt），并添加以下内容：
+
+        option batch on
+        option confirm off
+        open sftp://username:password@server_ip/
+        synchronize local "C:\path\to\local\folder" "/path/to/remote/directory"
+        exit
+
+        说明：
+        option batch on：设置批处理模式，防止交互提示。
+        option confirm off：关闭确认对话框。
+        open sftp://username:password@server_ip/：使用你的服务器信息进行连接（如果使用SSH密钥认证，则应调整命令）。
+        synchronize local "C:\path\to\local\folder" "/path/to/remote/directory"：从本地目录同步到远程目录。
+        exit：关闭WinSCP。
+
+    3.配置Windows任务计划程序
+        · 打开任务计划程序。
+        · 选择“创建基本任务”或“创建任务”。
+        · 为任务命名，例如“WinSCP每30秒同步”。
+        · 在“触发器”选项卡中选择“每天”并设置开始时间。
+        · 在“操作”选项卡中选择“启动程序”，并输入批处理文件的路径，例如 C:\path\to\sync_files.bat。
+        · 配置“条件”和“设置”选项卡，例如设置任务在空闲时运行。
+        · 点击“确定”保存任务。
+
+    4.手动运行任务
+        · 打开任务计划程序
+        · 找到你的任务
+        · 右键点击你创建的任务，选择“运行”选项
+
+
+
+
+
